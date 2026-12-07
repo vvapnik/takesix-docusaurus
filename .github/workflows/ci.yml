@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # The example site builds with SSR against the package as it would be published
+      - run: npm pack
+      - working-directory: example
+        run: |
+          npm install --no-audit --no-fund --no-save ../takesix-docusaurus-*.tgz
+          npx docusaurus build

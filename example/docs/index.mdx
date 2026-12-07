@@ -1,0 +1,40 @@
+---
+title: Diagrams
+slug: /
+---
+
+import TakeSix from '@takesix/docusaurus/TakeSix'
+import dataModel from './data-model.takesix.json'
+
+# TakeSix in Docusaurus
+
+Click a block to open it. Switch the site's colour mode and the diagrams follow.
+
+## A file from `static/`
+
+<TakeSix src="/diagrams/architecture.takesix.json" />
+
+## A file next to this page
+
+<TakeSix document={dataModel} height={420} />
+
+## A code block
+
+```takesix height=360
+{
+  "takesix": "1.2",
+  "title": "Online shop",
+  "blocks": [
+    { "id": "web", "at": "A1:B2", "title": "Web app", "details": "React, served from the CDN" },
+    { "id": "api", "at": "C1:D2", "title": "API", "details": "Node, behind the load balancer" },
+    { "id": "db", "at": "E1:F2", "title": "Database", "details": "Postgres with a read replica" }
+  ],
+  "links": [{ "from": "web", "to": "api" }, { "from": "api", "to": "db" }]
+}
+```
+
+## A diagram with a mistake
+
+```takesix height=160
+{ "takesix": "1.2", "title": "Broken", "blocks": [{ "id": "a", "at": "Z9", "title": "A" }] }
+```

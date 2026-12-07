@@ -1,0 +1,69 @@
+{
+  "name": "@takesix/docusaurus",
+  "version": "0.1.0",
+  "description": "TakeSix diagrams in Docusaurus: an MDX component and ```takesix code blocks, SSR-safe, following the site's colour mode.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vvapnik/takesix-docusaurus.git"
+  },
+  "homepage": "https://takesix.vapnik.de/embed/#docusaurus",
+  "keywords": [
+    "takesix",
+    "docusaurus",
+    "mdx",
+    "diagram",
+    "architecture",
+    "remark-plugin"
+  ],
+  "exports": {
+    "./TakeSix": {
+      "types": "./dist/TakeSix.d.ts",
+      "default": "./dist/TakeSix.js"
+    },
+    "./remark": {
+      "types": "./dist/remark.d.ts",
+      "default": "./dist/remark.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3.0.0",
+    "@docusaurus/theme-common": "^3.0.0",
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@takesix/core": "^1.2.0",
+    "@takesix/react": "^1.4.0"
+  },
+  "devDependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/theme-common": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "mdast-util-mdx": "^3.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "typescript": "^7.0.2",
+    "unified": "^11.0.5",
+    "vitest": "^5.1.2"
+  }
+}

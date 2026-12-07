@@ -1,0 +1,17 @@
+/* The box a diagram fills on a Docusaurus page */
+.takesix-docusaurus {
+  position: relative;
+  margin-bottom: var(--ifm-leading, 1.25rem);
+  border: 1px solid var(--ifm-color-emphasis-300, #d9dee5);
+  border-radius: var(--ifm-global-radius, 8px);
+  overflow: hidden;
+}
+.takesix-docusaurus__viewer { height: 100%; }
+.takesix-docusaurus__error {
+  margin: 0;
+  height: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--ifm-color-danger, #c0392b);
+  background: transparent;
+}
