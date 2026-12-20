@@ -37,7 +37,7 @@ The component needs no setup.
 ````markdown
 ```takesix height=400
 {
-  "takesix": "1.2",
+  "takesix": "1.3",
   "title": "Online shop",
   "blocks": [
     { "id": "web", "at": "A1:B2", "title": "Web app" },
